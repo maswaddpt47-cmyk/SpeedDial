@@ -8,7 +8,7 @@ AGORA ouvert, aucune PR ouverte.
 Android : raccourci Chrome (et non appli installée) validé par l'utilisateur le
 26/12/2026, les tuiles ne s'ouvrent plus dans le panneau à croix.
 Écran d'attente : anneau prolongé jusqu'aux tuiles (26/12/2026, capture d'un
-écran sombre nu), à confirmer sur Android.
+écran sombre nu), vu par l'utilisateur sur Android.
 Prochaine action : chantier 1.
 
 Carnet de reprise : ce qu'une session sans historique doit savoir pour
