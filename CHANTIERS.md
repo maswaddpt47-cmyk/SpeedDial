@@ -5,8 +5,8 @@
 relance après 422 (`f79f79b`) ; `AGENTS.md` porte les règles 80 à 83
 (`bdba131`). Relu par « pull » le 26/12/2026 : code lu, pas retesté. Aucun bloc
 AGORA ouvert, aucune PR ouverte.
-Prochaine action : constat de l'utilisateur sur Android (appli installée) : une
-tuile ouvre-t-elle Chrome ? Testé seulement en émulation. Puis chantier 1.
+Prochaine action : constat de l'utilisateur avec un raccourci Chrome à la
+place de l'appli installée (Android). Puis chantier 1.
 
 Carnet de reprise : ce qu'une session sans historique doit savoir pour
 continuer. Mis à jour à chaque avancée, pas en fin de session. Une tâche
@@ -49,9 +49,9 @@ Aucune pour l'instant. Chaque décision à trancher est candidate à un bloc
 
 ## Points à ne pas défaire
 
-- **Appli installée sur Android : liens `intent://` vers Chrome** (26/12/2026,
-  demande de l'utilisateur) : un `_blank` restait dans l'appli. Ailleurs,
-  `_blank` inchangé. Méthodes `inApp` / `href`.
+- **Pas de liens `intent://` pour les tuiles** (26/12/2026) : essayé
+  (`c75d306`), retiré ; l'appli installée sur Android ouvrait toujours le
+  panneau à croix de Chrome (constat de l'utilisateur).
 - **Pas de couleur par catégorie** (décision de l'utilisateur, 07/10/2026) :
   la couleur du point devant le titre reste calculée automatiquement. La
   demande « option couleur sable » concernait le thème Sable, livré.
