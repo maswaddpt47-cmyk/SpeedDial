@@ -5,8 +5,10 @@
 relance après 422 (`f79f79b`) ; `AGENTS.md` porte les règles 80 à 83
 (`bdba131`). Relu par « pull » le 26/12/2026 : code lu, pas retesté. Aucun bloc
 AGORA ouvert, aucune PR ouverte.
-Prochaine action : constat de l'utilisateur avec un raccourci Chrome à la
-place de l'appli installée (Android). Puis chantier 1.
+Android : raccourci Chrome (et non appli installée) validé par l'utilisateur le
+26/12/2026, les tuiles ne s'ouvrent plus dans le panneau à croix.
+Proposé, en attente : écran d'attente discret au lieu du « SD » violet.
+Prochaine action : chantier 1.
 
 Carnet de reprise : ce qu'une session sans historique doit savoir pour
 continuer. Mis à jour à chaque avancée, pas en fin de session. Une tâche
