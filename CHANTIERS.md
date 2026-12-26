@@ -7,7 +7,7 @@ relance après 422 (`f79f79b`) ; `AGENTS.md` porte les règles 80 à 83
 AGORA ouvert, aucune PR ouverte.
 Android : raccourci Chrome (et non appli installée) validé par l'utilisateur le
 26/12/2026, les tuiles ne s'ouvrent plus dans le panneau à croix.
-Écran d'attente : fond sombre uni, sans « SD » (26/12/2026), à confirmer.
+Écran d'attente : fond sombre avec anneau animé, sans « SD » (26/12/2026), à confirmer.
 Prochaine action : chantier 1.
 
 Carnet de reprise : ce qu'une session sans historique doit savoir pour
