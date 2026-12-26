@@ -1,13 +1,11 @@
 # CHANTIERS — SpeedDial
 
-État au **24/11/2026 à 23:34** (Paris), base `f0e3414` (`main`). **Passation** :
-tout est publié sur `main` (branche de session alignée), déploiement vérifié ✅
-pour `f0e3414`. Contrôles passés le 24/11/2026 : déploiement en deux tâches
-réussi 2 fois sur 2 (`2b23791`, `f0e3414`) ; vérification automatique du
-déploiement par le script de MD-LIB opérationnelle pour SpeedDial (`76cd340`).
-Prochaines actions : (1) chantier 1, attendre le texte exact de l'erreur 422 ;
-(2) confirmer sur les prochains pushes que « No artifacts named github-pages »
-ne revient pas (sinon relancer une fois, puis rouvrir la cause).
+État au **26/12/2026** (Paris), base `f79f79b` (`main`), déploiement ✅
+(12/12/2026). Depuis le 24/11/2026 : garde « écran vierge » (`2055817`) et
+relance après 422 (`f79f79b`) ; `AGENTS.md` porte les règles 80 à 83
+(`bdba131`). Relu par « pull » le 26/12/2026 : code lu, pas retesté. Aucun bloc
+AGORA ouvert, aucune PR ouverte.
+Prochaine action : chantier 1 (le 422 est-il revenu ?).
 
 Carnet de reprise : ce qu'une session sans historique doit savoir pour
 continuer. Mis à jour à chaque avancée, pas en fin de session. Une tâche
@@ -22,18 +20,10 @@ Aucune pour l'instant. Chaque décision à trancher est candidate à un bloc
 ## Chantiers restants (par priorité)
 
 1. **Erreur 422 à « Sauvegarder maintenant » (24/11/2026) — cause non établie.**
-   Capture de l'utilisateur : « Sauvegarde impossible : erreur 422 », la liste
-   des sauvegardes (dernière : 24/11/2026 à 16:17) s'affichait normalement,
-   donc jeton et dépôt étaient bons. L'application ne montrait alors que le
-   code. Hypothèses non vérifiées : (a) le fichier de la minute existait déjà
-   et l'envoi est parti sans `sha` (GitHub répond 422 « sha wasn't supplied »),
-   par ex. deux enregistrements dans la même minute depuis deux appareils ou
-   onglets ; (b) une règle du dépôt de sauvegarde (protection de branche) ;
-   (c) autre. Le détail renvoyé par GitHub s'affiche désormais après le code
-   (`erreur 422 : <message>`) : demander à l'utilisateur le texte exact à la
-   prochaine occurrence. Une nouvelle tentative une minute plus tard change le
-   nom du fichier. Le dépôt privé n'est pas lisible depuis une session Claude
-   (accès non activé) : rien vérifié côté GitHub.
+   Depuis `f79f79b`, un 422 relit le `sha` et relance l'envoi une fois (1,5 s).
+   Non confirmé sur le vrai GitHub. Si l'erreur revient : demander le texte
+   exact (`erreur 422 : <message>`) ; hypothèse non vérifiée : règle du dépôt de
+   sauvegarde. Le dépôt privé n'est pas lisible depuis une session Claude.
 
 2. **Vérifier sur le vrai GitHub** (testé seulement avec une fausse API, le
    sandbox n'a pas accès à GitHub) : la bannière « sauvegarde plus récente »
@@ -76,6 +66,8 @@ Aucune pour l'instant. Chaque décision à trancher est candidate à un bloc
   devient une erreur que si `GET /repos/<dépôt>` échoue aussi : sans cette
   sonde, un dépôt encore vide afficherait à tort « pas d'accès » au premier
   usage. Ne pas remettre un 404 qui retourne `[]` sans cette sonde.
+- **Sauvegarde GitHub refusée sans aucun raccourci** (`2055817`) : évite qu'un
+  navigateur neuf écrase une bonne sauvegarde par un état vide. Ne pas retirer.
 - **Lecture du `sha` sans cache avant d'écraser un fichier** (24/11/2026) :
   l'API Contents répond `Cache-Control: private, max-age=60` (constaté en-tête
   à l'appui) ; un `fetch` par défaut réutilise la réponse pendant 60 s
