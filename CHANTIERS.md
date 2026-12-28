@@ -104,3 +104,10 @@ Aucune pour l'instant. Chaque décision à trancher est candidate à un bloc
 
 Aucune piste proposée selon la règle des trois pistes maximum : voir les
 décisions à trancher ci-dessus.
+
+## Retest du 28/12/2026 — attente au démarrage
+Version testée : 656163a5ba69213fcc8a7708f7f3058d0c94470a
+Données : fictives
+Verdict : partiel
+Preuves : Diff depuis f79f79b, y compris le gabarit décodé. CI https://github.com/maswaddpt47-cmyk/SpeedDial/actions/runs/52001689592 réussie. Chromium isolé 390 × 844, requêtes externes bloquées. Au démarrage, observation successive de __bundler_thumbnail et sd-attente puis retrait de sd-attente et présence de texte dans la page. Sur copie fictive privée de la balise de gabarit, « Error: missing bundle data » passe en affichage block et le message est au premier plan au point contrôlé.
+Limites : Le premier essai de défaut modifiait aussi le sélecteur et a été écarté. La continuité visuelle image par image et le rendu des tuiles ne sont pas établis. Aucun changement de stockage ou de reprise. Téléphone physique, accès de secours et copie indépendante non vérifiés.
